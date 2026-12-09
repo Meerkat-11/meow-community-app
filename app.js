@@ -9,6 +9,44 @@ const STORAGE_KEYS = {
 };
 
 const APP_NAME = '🐱 냥집사 모임';
+const DISCORD_SERVER_URL = 'https://discord.gg/r2cFGxYf5K';
+
+const ADULT_TERMS = [
+  '19금',
+  '성인물',
+  '야동',
+  '음란',
+  '음란물',
+  '섹스',
+  '야한',
+  '노출',
+  '후방주의'
+];
+
+const PROFANITY_TERMS = [
+  '시발',
+  '씨발',
+  '개새끼',
+  '병신',
+  'ㅄ',
+  'ㅅㅂ',
+  '지랄',
+  '좆',
+  '엿먹',
+  '꺼져',
+  '미친놈',
+  '미친년'
+];
+
+function isRestrictedPost(title, content) {
+  const text = `${title || ''} ${content || ''}`
+    .toLowerCase()
+    .replace(/\s/g, '');
+
+  return [...ADULT_TERMS, ...PROFANITY_TERMS].some((term) =>
+    text.includes(term.toLowerCase())
+  );
+}
 const DEFAULT_SETTINGS = {
   darkMode: false,
   notifications: true
@@ -19,15 +57,6 @@ const state = {
   tab: 'home',
   previousScreen: 'app',
   previousTab: 'home',
-  selectedBoard: 'all',
-  searchQuery: '',
-  selectedPostId: null,
-  selectedChatId: null,
-  profileFilter: 'mine',
-  authUserId: getStorage(STORAGE_KEYS.auth, null),
-  modal: null,
-  settings: getStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
-};
   selectedBoard: 'all',
   searchQuery: '',
   selectedPostId: null,
