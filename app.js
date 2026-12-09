@@ -55,6 +55,17 @@ const DEFAULT_SETTINGS = {
 const state = {
   screen: 'landing',
   tab: 'home',
+  previousScreen: 'app',
+  previousTab: 'home',
+  selectedBoard: 'all',
+  searchQuery: '',
+  selectedPostId: null,
+  selectedChatId: null,
+  profileFilter: 'mine',
+  authUserId: getStorage(STORAGE_KEYS.auth, null),
+  modal: null,
+  settings: getStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
+};
   selectedBoard: 'all',
   searchQuery: '',
   selectedPostId: null,
